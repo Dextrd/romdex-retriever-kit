@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "romdex-retriever-kit"
+dynamic = ["version"]
+description = "What every Romdex retriever plugin shares: the retrieval contract's models, fetch jobs, the staging volume and the HTTP API."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "pydantic>=2.7,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/Dextrd/romdex-retriever-kit"
+
+[tool.setuptools.dynamic]
+version = {attr = "romdex_retriever.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+romdex_retriever = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
